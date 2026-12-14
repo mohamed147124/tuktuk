@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#05080B">
+<meta name="theme-color" content="#121014">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;800;900&display=swap">
 <meta name="mobile-web-app-capable" content="yes">
 <title>توك توك أبو صير</title>
 <style>
@@ -81,6 +82,58 @@ nav a.on{color:#06B4F0;background:#131F29;font-weight:bold}
 @keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .tel{color:#EDF2F6;direction:ltr;display:inline-block}
 button[disabled]{opacity:.5}
+
+/* ===== الشكل الجديد ===== */
+html{background:#121014;scroll-behavior:smooth}
+body:before{background:radial-gradient(circle at 100% 0,rgba(255,206,0,.14),rgba(255,206,0,0) 70%)}
+body{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;color:#F5F1E9}
+.card,.stat,nav{background:#1C181E}
+input,select,textarea{background:#121014;border-color:#332C36;border-radius:14px}
+input:focus,select:focus,textarea:focus{border-color:#FFCE00;box-shadow:0 0 0 4px rgba(255,206,0,.16)}
+button,.btn{background:#FFCE00;color:#121014;font-weight:800}
+.soft,.danger,.wa{background:#2A242D;color:#fff}
+.badge,.preview,#toast{background:#2A242D}
+#toast{border-color:rgba(255,206,0,.45)}
+.bar{background:#FFCE00}
+nav a.on{color:#FFCE00;background:#2A242D}
+#splash{background:#121014}
+#splash .hello div+div{color:#FFCE00}
+#splash svg{stroke:#FFCE00}
+/* صفحة الركاب */
+body.rider{padding-bottom:0}
+body.rider header{display:none}
+body.rider main{max-width:none;margin:0;padding:0}
+.hero{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:#121014}
+.hero canvas{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+.hero .txt{position:absolute;left:20px;right:20px;top:8%;text-align:center}
+.brand{display:inline-block;background:#D6121F;border-radius:40px;padding:3px 16px;font-size:14px;font-weight:800}
+.hero h1{font-size:13vw;line-height:1.3;font-weight:900;margin-top:14px}
+.hero h1 span{display:block;color:#FFCE00}
+@media(min-width:600px){.hero h1{font-size:72px}}
+.hero .txt p{color:#b9b1bc;font-size:16px}
+.hero .go{width:auto;position:absolute;bottom:22px;left:24px;right:24px;max-width:420px;margin:0 auto;font-size:19px;line-height:40px;border-radius:40px;box-shadow:0 10px 34px rgba(255,206,0,.35)}
+.how{max-width:520px;margin:0 auto;padding:34px 16px 6px}
+.how h2,.order h2{font-size:25px;font-weight:900;text-align:center;margin-bottom:14px}
+.step{display:flex;align-items:center;background:#1C181E;border-radius:20px;padding:14px;margin-bottom:10px}
+.step b{width:46px;height:46px;border-radius:14px;background:#D6121F;display:flex;align-items:center;justify-content:center;font-size:21px;margin-left:14px;flex:none}
+.step:nth-child(3) b{background:#FFCE00;color:#121014}
+.step:nth-child(4) b{background:#F5F1E9;color:#121014}
+.order{max-width:520px;margin:0 auto;padding:30px 12px 40px}
+.route{background:#F5F1E9;color:#121014;border-radius:22px 22px 0 0;padding:14px 16px 8px}
+.route svg{display:block;width:100%;height:96px}
+.route .ends{display:flex;justify-content:space-between;font-weight:800;font-size:14px}
+.route .ends span{max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.order form.card{border-radius:0 0 22px 22px;border:0;border-top:3px dashed #3b343f;animation:none;transform:none}
+.order form h2{display:none}
+.order #oSend{font-size:19px;line-height:40px;border-radius:40px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.rv.on{opacity:1;transform:none}
+.done{text-align:center;overflow:hidden}
+.done .ok{width:96px;height:96px;margin:6px auto 14px;border-radius:50%;background:#FFCE00;color:#121014;font-size:52px;line-height:96px;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.cf{position:fixed;top:-12px;width:9px;height:15px;z-index:25;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -328,10 +381,79 @@ function sendOrder(){
     if(r&&r.ok){
       orderId='';
       if($('orderForm')){$('oFrom').value='';$('oTo').value='';}
-      openModal('<p class="center">طلبك وصل. هنكلمك على رقمك.</p><button data-act="close">تمام</button>');
+      if(RIDER){pref('_me',JSON.stringify({name:name,phone:phone}));updateRoute();confetti();}
+      openModal('<div class="done"><div class="ok">✓</div><p>طلبك وصل. هنكلمك على رقمك.</p><button data-act="close">تمام</button></div>');
     }else toast('الطلب ما اتبعتش. اتأكد من النت وجرب تاني');
   });
 }
+
+/* ---------- صفحة الركاب ---------- */
+function riderHtml(form){
+  return '<section class="hero"><canvas id="scene"></canvas><div class="txt"><span class="brand">توك توك أبو صير</span><h1>اطلب توك توك<span>من مكانك</span></h1><p>المشاوير جوه القرية</p></div><button type="button" class="go" data-act="goOrder">اطلب دلوقتي</button></section>'+
+    '<section class="how"><h2 class="rv">بتطلب إزاي؟</h2><div class="step rv"><b>1</b><div>اكتب اسمك ورقمك</div></div><div class="step rv"><b>2</b><div>قول من فين ورايح فين</div></div><div class="step rv"><b>3</b><div>ابعت الطلب، وهنكلمك على رقمك</div></div></section>'+
+    '<section class="order" id="orderBox"><h2 class="rv">مشوارك</h2><div class="rv"><div class="route"><svg viewBox="0 0 320 96" aria-hidden="true"><path id="way" d="M290 66C240 66 236 26 178 30S100 82 30 62" fill="none" stroke="#121014" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="290" cy="66" r="10" fill="#D6121F"/><circle cx="30" cy="62" r="10" fill="#121014"/><g id="rt" style="transition:opacity .3s"><path d="M-22 -8V-28q0-9 11-9h19q8 0 12 11l3 7q6 2 6 8v3z" fill="#FFCE00" stroke="#121014" stroke-width="3" stroke-linejoin="round"/><path d="M-16 -30h11v11h-11zM0 -30h9l5 11H0z" fill="#121014"/><circle cx="-13" cy="-4" r="7" fill="#121014" stroke="#F5F1E9" stroke-width="2"/><circle cx="17" cy="-4" r="7" fill="#121014" stroke="#F5F1E9" stroke-width="2"/></g></svg><div class="ends"><span id="rFrom">من فين؟</span><span id="rTo">رايح فين؟</span></div></div>'+form+'</div></section>';
+}
+var routeAt=0,routeTo=0;
+function updateRoute(){
+  if(!$('way'))return;
+  var n=0;['oName','oPhone','oFrom','oTo'].forEach(function(i){if(trim($(i).value))n++;});
+  $('rFrom').textContent=trim($('oFrom').value)||'من فين؟';
+  $('rTo').textContent=trim($('oTo').value)||'رايح فين؟';
+  routeTo=n/4;
+}
+function riderInit(){
+  document.body.className='rider';
+  try{var m=JSON.parse(pref('_me')||'{}');if(m.name)$('oName').value=m.name;if(m.phone)$('oPhone').value=m.phone;}catch(e){}
+  updateRoute();
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  var c=$('scene'),g=c.getContext('2d'),W,H,R=Math.min(window.devicePixelRatio||1,2),t0=null;
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*R;c.height=H*R;g.setTransform(R,0,0,R,0,0);}
+  function box(x,y,w,h,r,col){g.fillStyle=col;g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fill();}
+  function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+  function houses(base,off,step,col,win,scale){
+    for(var i=-1;i<W/step+2;i++){
+      var k=Math.floor(off/step)+i,x=i*step-(off%step),h=(46+((k*37)%5+5)%5*13)*scale,w=step*.72;
+      g.fillStyle=col;g.fillRect(x,base-h,w,h);g.beginPath();g.moveTo(x-6,base-h);g.lineTo(x+w/2,base-h-22*scale);g.lineTo(x+w+6,base-h);g.fill();
+      if(win&&((k%3)+3)%3!==0)box(x+w*.3,base-h*.62,10*scale,14*scale,2,win);
+    }
+  }
+  function tuk(x,y,s,T){
+    g.save();g.translate(x,y+Math.sin(T*11)*1.6);g.scale(s,s);
+    var beam=g.createLinearGradient(56,0,190,0);beam.addColorStop(0,'rgba(255,230,140,.5)');beam.addColorStop(1,'rgba(255,230,140,0)');
+    g.fillStyle=beam;g.beginPath();g.moveTo(56,-26);g.lineTo(190,-52);g.lineTo(190,8);g.fill();
+    g.fillStyle='#FFCE00';g.beginPath();g.moveTo(-54,-8);g.lineTo(-54,-60);g.quadraticCurveTo(-50,-74,-30,-74);g.lineTo(16,-74);g.quadraticCurveTo(34,-70,42,-42);g.quadraticCurveTo(60,-34,58,-8);g.closePath();g.fill();
+    box(-44,-62,34,28,6,'#121014');box(-3,-62,26,28,6,'#121014');box(-54,-22,112,7,3,'#D6121F');
+    [-34,38].forEach(function(wx){dot(wx,-4,15,'#08070A');dot(wx,-4,6,'#F5F1E9');g.strokeStyle='#121014';g.lineWidth=2;g.beginPath();g.moveTo(wx,-4);g.lineTo(wx+Math.cos(T*9)*6,-4+Math.sin(T*9)*6);g.stroke();});
+    g.restore();
+  }
+  function draw(T){
+    var road=H-150,i;g.clearRect(0,0,W,H);
+    for(i=0;i<46;i++){g.globalAlpha=.35+.35*Math.sin(T*2+i);dot((i*97)%W,(i*53)%(H*.5),1.3,'#F5F1E9');}g.globalAlpha=1;
+    houses(road-22,T*14,74,'#1e1922',null,1.25);houses(road,T*34,96,'#2a232f','#FFCE00',1);
+    g.fillStyle='#0c0b0e';g.fillRect(0,road,W,H-road);
+    for(i=-1;i<W/80+2;i++)box(i*80-(T*190)%80,road+36,42,6,3,'#5b535f');
+    var inn=Math.min(1,T/1.6),ease=1-Math.pow(1-inn,3);
+    tuk(-120+(W*.5+120)*ease,road+22,Math.min(1.35,W/300),T);
+  }
+  size();window.addEventListener('resize',function(){if(c.parentNode){size();if(still)draw(3);}},false);
+  function loop(ts){
+    if(!document.body.contains(c))return;
+    if(t0===null)t0=ts;
+    if(c.getBoundingClientRect().bottom>0)draw((ts-t0)/1000);
+    els.forEach(function(e){if(e.getBoundingClientRect().top<window.innerHeight-50&&e.className.indexOf(' on')<0)e.className+=' on';});
+    var w=$('way');
+    if(w){routeAt+=(routeTo-routeAt)*.07;var p=w.getPointAtLength(w.getTotalLength()*routeAt);$('rt').setAttribute('transform','translate('+p.x+','+p.y+')');}
+    requestAnimationFrame(loop);
+  }
+  if(still)draw(3);
+  requestAnimationFrame(loop);
+}
+function confetti(){
+  var cols=['#FFCE00','#D6121F','#F5F1E9'];
+  for(var i=0;i<60;i++){(function(i){var d=document.createElement('i');d.className='cf';d.style.left=(Math.random()*100)+'%';d.style.background=cols[i%3];d.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(d);setTimeout(function(){document.body.removeChild(d);},2600);})(i);}
+}
+document.addEventListener('input',function(e){if(RIDER&&e.target&&/^o(Name|Phone|From|To)$/.test(e.target.id))updateRoute();},false);
 
 /* ---------- الشاشات ---------- */
 var screens={};
@@ -411,10 +533,11 @@ screens.trip=function(){
 
 screens.order=function(){
   function field(id,label,extra){return '<label for="'+id+'">'+label+'</label><input id="'+id+'" '+extra+'>';}
-  return '<form class="card" id="orderForm" novalidate><h2>اطلب توك توك</h2>'+
+  var form='<form class="card" id="orderForm" novalidate><h2>اطلب توك توك</h2>'+
     field('oName','الاسم','maxlength="40"')+field('oPhone','رقم الموبايل','type="tel" maxlength="20" placeholder="01xxxxxxxxx"')+
     field('oFrom','من','maxlength="60"')+field('oTo','إلى','maxlength="60"')+
     '<button type="submit" id="oSend">ابعت الطلب</button></form>';
+  return RIDER?riderHtml(form):form;
 };
 
 screens.accounts=function(){
@@ -475,6 +598,7 @@ function render(animate){
   v.innerHTML=screens[name]();
   if(animate){v.className='';void v.offsetWidth;v.className='enter';}
   if(name==='trip')preview();
+  if(RIDER)riderInit();
   if(name==='me'&&animate)loadOrders();
 }
 function go(name){if(current()===name){render(true);window.scrollTo(0,0);}else location.hash=name;}
@@ -498,6 +622,7 @@ function tripCommission(d,price){
 /* ---------- الأزرار ---------- */
 var actions={
   close:closeModal,
+  goOrder:function(){$('orderBox').scrollIntoView({behavior:'smooth'});},
   refreshOrders:loadOrders,
   orderDone:function(id){setStatus(id,'تم');},
   orderNo:function(id){ask('ترفض الطلب ده؟','ارفض',function(){setStatus(id,'مرفوض');});},
