@@ -130,4 +130,6 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('selectstart',e=>e.preventDefault());
 render();
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{const d=document.createElement('div');d.textContent='اتحفظ، بيشتغل من غير نت ✔';d.style.cssText='position:fixed;top:12px;right:12px;left:12px;text-align:center;background:#F0E8FF;color:#190B2E;border-radius:999px;padding:6px;font-weight:800;z-index:9';document.body.append(d);setTimeout(()=>d.remove(),2500)}).catch(()=>{})}
 </script></body></html>
