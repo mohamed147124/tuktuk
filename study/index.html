@@ -17,11 +17,11 @@ button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulatio
 .opt.ok{border-color:#5ee6a8;background:rgba(94,230,168,.2)}.opt.no{border-color:#ff8093;background:rgba(255,128,147,.2)}
 .fb{border-radius:22px;padding:14px;margin-top:12px}.fb strong{display:block}.fb.ok{background:rgba(94,230,168,.14)}.fb.no{background:rgba(255,128,147,.14)}
 .center{text-align:center}.big{font-size:64px;font-weight:800}
-nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:7px;border-radius:999px;background:rgba(45,20,78,.94);border:1px solid rgba(240,232,255,.25);box-shadow:0 10px 30px #0008}
+nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:7px;border-radius:999px;background:rgba(45,20,78,.94);border:1px solid rgba(240,232,255,.25);box-shadow:0 10px 30px #0008}
 nav button{min-height:58px;border:0;border-radius:999px;background:none;font-size:18px;font-weight:800}nav button.on{background:#8B4AE3}
 .pop>*{animation:pop .3s ease both}@keyframes pop{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head><body><main id="app"></main>
-<nav><button data-t="learn">الشرح</button><button data-t="exam">امتحن</button><button data-t="sleep">قبل النوم</button></nav>
+<nav><button data-t="learn">الشرح</button><button data-t="exam">امتحن</button><button data-t="sleep">قبل النوم</button><button data-t="mock">تجريبي</button></nav>
 <script>
 // [العنوان, يعني إيه, ليه, مثال, احفظ[], سؤال[نص, [الصح ثم الغلط], السبب]]
 const C=[
@@ -37,6 +37,26 @@ const C=[
 ["النقل","إنك <b>تودّي</b> الحاجة من مكان لمكان.","هو <b>أغلى</b> حتة، فلازم توفر فيه.","الركن: تبدأ من ركن الجدول. أقل تكلفة: تبدأ بأرخص خانة.",["طريقة <b>الركن الشمالي الغربي</b> (ملفك كاتبها «الشرقي»)","طريقة <b>أقل تكلفة</b>","مثال المحاضرة: <b>٢٠٠×٤ + ٢٥٠×١ + ١٥٠×٣ = ١٥٠٠</b>"],["أقل تكلفة بتبدأ بإيه؟",["أرخص خانة","ركن الجدول","أكبر خانة","آخر صف"],"من اسمها."]],
 ["التوزيع والمورد","التوزيع: <b>إزاي توصل</b> للزبون. المورد: <b>بتشتري من مين</b>.","مورد وحش = منتج وحش أو متأخر.","تبيع من محلك (مباشر) أو عن طريق تاجر (غير مباشر).",["التوزيع <b>مباشر</b> أو <b>غير مباشر</b>","المورد: <b>جودة، سعر، كمية، وقت تسليم، خدمات</b>","عوامل القرار: <b>المشتري، العرض، السمعة، التنظيم، الخبرة، البيئة</b>"],["البيع عن طريق وسيط؟",["غير مباشر","مباشر","تكتيكي","تشغيلي"],"فيه وسيط يبقى غير مباشر."]],
 ["مستويات التخطيط","تخطط <b>لبعيد</b>، و<b>لسنة</b>، و<b>لليوم</b>.","عشان كل قرار ليه مدة.","تبني مخزن فين (بعيد)، تختار مورد (سنة)، تبعت أمر شراء (يومي).",["<b>استراتيجي</b>: طويل (الموقع)","<b>تكتيكي</b>: سنة (اختيار المورد)","<b>تشغيلي</b>: يومي (أوامر الشراء)"],["اختيار موقع المخزن تخطيط؟",["استراتيجي","تكتيكي","تشغيلي","يومي"],"قرار طويل المدى."]]
+];
+
+const T=(q,ok,why)=>[q,ok?['صح','غلط']:['غلط','صح'],why];
+const M=[
+T('اللوجستيات أوسع من سلسلة الإمداد.',false,'العكس: اللوجستيات جزء من السلسلة.'),
+T('اللوجستيات نشأت عسكرية سنة ١٩٠٥.',true,'أصلها من الجيش.'),
+T('رضا الزبون هو مقارنة الأداء بالتوقعات.',true,'ده التعريف.'),
+T('حد الطلب للصنف الخارجي ٦ شهور.',false,'الخارجي ٩، والمحلي ٦.'),
+T('النقل أغلى جزء.',true,'عشان كده بنحاول نوفر فيه.'),
+T('التوزيع المباشر بيعتمد على وسطاء.',false,'الوسطاء في غير المباشر.'),
+T('التخطيط التكتيكي مدته سنة.',true,'تكتيكي = سنة.'),
+T('DRP هو برنامج تخطيط المواد.',false,'المواد MRP، وDRP للتوزيع.'),
+["أنهي دي مش من التحديات الأربعة؟",["إشارات السوق","ضغط الوقت","عولمة الصناعة","التكامل التنظيمي"],"إشارات السوق من المبادئ السبعة."],
+["أنهي دي من المبادئ السبعة؟",["إدارة المصدر","ضغط الوقت","تجميد الفلوس","الركن"],"إدارة المصدر هي المبدأ الخامس."],
+["المسار الحرج: بعد المخزون ييجي؟",["النقل","طلب الزبون","رجوع المعلومات","الشراء"],"طلب ← مخزون ← نقل ← وصول ← معلومات."],
+["تكلفة التخزين؟",["١٧–٢٤٪","١٥–٢٥٪","٤٠–٦٠٪","٢٠٪"],"١٥–٢٥ دي قيمة المخزون من رأس المال."],
+["الحد الأدنى للمحلي / الخارجي؟",["٣ / ٤.٥","٦ / ٩","٤.٥ / ٣","٩ / ٦"],"٦ / ٩ ده حد الطلب."],
+["تطبيق اللوجستيات يوفر حوالي؟",["٢٠٪","٢٤٪","٤٠٪","٦٠٪"],"٢٤٪ دي العمالة."],
+["سبب من أسباب زيادة المخزون؟",["ضعف التنسيق","رضا الزبون","التوزيع المباشر","كثرة الأرباح"],"مع سوء التخطيط وتجاهل الحدود."],
+["تكلفة المثال بطريقة الركن: ٢٠٠×٤ + ٢٥٠×١ + ١٥٠×٣ = ؟",["١٥٠٠","١٩٥٠","١٢٠٠","٦٠٠"],"٨٠٠ + ٢٥٠ + ٤٥٠."]
 ];
 const Z=[
 ["أرقام",["اللوجستيات العسكرية: <b>١٩٠٥</b>","من تكلفة المنتج: <b>٤٠–٦٠٪</b> · التوفير: <b>٢٠٪</b>","العمالة: <b>٢٤٪</b>","المخزون <b>١٥–٢٥٪</b> · التخزين <b>١٧–٢٤٪</b>","أدنى <b>٣ / ٤.٥</b> · طلب <b>٦ / ٩</b>"]],
@@ -67,12 +87,12 @@ const E=[
 
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const KEY='logistics-simple', app=document.getElementById('app');
-const fresh=()=>({tab:'learn',i:0,p:{},e:0,x:{},done:false,o:{}});
+const fresh=()=>({tab:'learn',i:0,p:{},e:0,x:{},done:false,o:{},m:0,mx:{},md:false});
 let S=fresh();try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.p)S=Object.assign(fresh(),v)}catch(_){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
 const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
 function quiz(id,q,pick){
-  if(!S.o[id]){const a=[0,1,2,3];for(let j=3;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}S.o[id]=a}
+  if(!S.o[id]){const a=q[1].map((_,n)=>n);for(let j=a.length-1;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}S.o[id]=a}
   const d=pick!==undefined;
   return `<div class="q">${q[0]}</div>`+S.o[id].map(o=>`<button class="opt ${d?(o===0?'ok':o===pick?'no':''):''}" data-v="${o}" ${d?'disabled':''}>${q[1][o]}</button>`).join('')+(d?`<div class="fb ${pick===0?'ok':'no'}" id="fb"><strong>${pick===0?'صح ✔':'غلط ✖'}</strong>${q[2].replace(/\n/g,'<br>')}</div>`:'')}
 const V={
@@ -87,16 +107,24 @@ exam(){
     return `<div class="card center"><h2>نتيجتك</h2><div class="big">${ar(Math.round(s/E.length*100))}٪</div><p>${ar(s)} من ${ar(E.length)}</p></div><div><button class="btn" data-a="sleep">بص على دول ونام</button><button class="btn alt" data-a="again">ابدأ من الأول</button></div>`}
   const k=S.e,p=S.x[k];
   return `<div class="meta">سؤال ${ar(k+1)} من ${ar(E.length)}</div><div class="bar"><i style="width:${(k+1)/E.length*100}%"></i></div><div class="card">${quiz('e'+k,E[k],p)}</div><div><button class="btn" data-a="enext" ${p===undefined?'disabled':''}>${k<E.length-1?'السؤال اللي بعده':'اعرض النتيجة'}</button></div>`},
-sleep:()=>`<h1>بص على دول ونام</h1>${Z.map(z=>`<div class="card"><h3>${z[0]}</h3>${li(z[1])}</div>`).join('')}<div class="card center">دول أهم النقط من ملفك. تصبح على خير 🌙</div>`};
+mock(){
+  if(S.md){const s=M.filter((_,k)=>S.mx[k]===0).length,w=M.filter((_,k)=>S.mx[k]!==0);
+    return `<div class="card center"><h2>نتيجة الامتحان التجريبي</h2><div class="big">${ar(s)} / ${ar(M.length)}</div><p>${ar(Math.round(s/M.length*100))}٪</p></div>${w.length?`<div class="card"><h3>غلطاتك</h3>${li(w.map(q=>`${q[0]}<br><b>الصح: ${q[1][0]}</b>. ${q[2]}`))}</div>`:''}<div><button class="btn" data-a="mre">امتحن تاني</button><button class="btn alt" data-a="sleep">بص على دول ونام</button></div>`}
+  const k=S.m,p=S.mx[k];
+  return `<div class="meta">امتحان تجريبي · سؤال ${ar(k+1)} من ${ar(M.length)}</div><div class="bar"><i style="width:${(k+1)/M.length*100}%"></i></div><div class="card">${quiz('m'+k,M[k],p)}</div><div><button class="btn" data-a="mnext" ${p===undefined?'disabled':''}>${k<M.length-1?'السؤال اللي بعده':'اعرض النتيجة'}</button></div>`},
+sleep:()=>`<h1>بص على دول ونام</h1>${Z.map(z=>`<div class="card"><h3>${z[0]}</h3>${li(z[1])}</div>`).join('')}<div class="card center">دول أهم النقط من ملفك. تصبح على خير 🌙</div><div><button class="btn" data-a="mock">امتحان تجريبي</button></div>`};
 function render(){app.innerHTML=`<div class="pop">${V[S.tab]()}</div>`;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));save()}
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;
-  if(b.dataset.v!==undefined){const v=+b.dataset.v,y=scrollY;if(S.tab==='learn')S.p[S.i]=v;else S.x[S.e]=v;render();app.firstChild.className='';scrollTo(0,y);const f=document.getElementById('fb');f.animate([{opacity:0,transform:'scale(1.07)'},{opacity:1,transform:'none'}],300);f.style.scrollMarginBottom='120px';f.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  if(b.dataset.v!==undefined){const v=+b.dataset.v,y=scrollY;if(S.tab==='learn')S.p[S.i]=v;else if(S.tab==='mock')S.mx[S.m]=v;else S.x[S.e]=v;render();app.firstChild.className='';scrollTo(0,y);const f=document.getElementById('fb');f.animate([{opacity:0,transform:'scale(1.07)'},{opacity:1,transform:'none'}],300);f.style.scrollMarginBottom='120px';f.scrollIntoView({behavior:'smooth',block:'nearest'});return}
   const a=b.dataset.a;
   if(b.dataset.t)S.tab=b.dataset.t;
   if(a==='next'){if(S.i<C.length-1)S.i++;else S.tab='exam'}
   if(a==='prev')S.i--;
   if(a==='enext'){if(S.e<E.length-1)S.e++;else S.done=true}
   if(a==='sleep')S.tab='sleep';
+  if(a==='mock')S.tab='mock';
+  if(a==='mnext'){if(S.m<M.length-1)S.m++;else S.md=true}
+  if(a==='mre'){S.m=0;S.mx={};S.md=false;Object.keys(S.o).forEach(k=>k[0]==='m'&&delete S.o[k])}
   if(a==='again')S=fresh();
   render();scrollTo({top:0,behavior:'smooth'})});
 document.addEventListener('contextmenu',e=>e.preventDefault());
